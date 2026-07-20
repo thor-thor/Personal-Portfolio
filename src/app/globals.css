@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-space-grotesk), sans-serif;
+  
+  --color-void: var(--bg-page);
+  --color-void-card: var(--bg-surface);
+  --color-void-border: var(--border-color);
+  --color-void-border-hover: var(--border-hover-color);
+  
+  --color-txt-title: var(--txt-title);
+  --color-txt-desc: var(--txt-desc);
+  --color-txt-muted: var(--txt-muted);
+
+  --color-neon-purple: #8b5cf6;
+  --color-neon-indigo: #6366f1;
+  --color-neon-cyan: #22d3ee;
+  --color-neon-emerald: #10b981;
+  --color-neon-pink: #ec4899;
+}
+
+/* Default Dark Mode Custom Variables */
+:root {
+  --bg-page: #030307;
+  --bg-surface: #090915;
+  --border-color: rgba(99, 102, 241, 0.08);
+  --border-hover-color: rgba(99, 102, 241, 0.25);
+  
+  --txt-title: #ffffff;
+  --txt-desc: #94a3b8;
+  --txt-muted: #64748b;
+}
+
+/* Light Mode Overrides */
+[data-theme="light"] {
+  --bg-page: #ffffff;
+  --bg-surface: #f8fafc;
+  --border-color: rgba(99, 102, 241, 0.12);
+  --border-hover-color: rgba(99, 102, 241, 0.35);
+  
+  --txt-title: #0f172a;
+  --txt-desc: #334155;
+  --txt-muted: #64748b;
+}
+
+/* Base resets & styling */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-page);
+  color: var(--txt-desc);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--color-neon-purple), var(--color-neon-indigo));
+  border-radius: 3px;
+}
+
+/* Glassmorphism custom classes */
+.glass-panel {
+  background: rgba(9, 9, 21, 0.4);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+[data-theme="light"] .glass-panel {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(99, 102, 241, 0.12);
+  backdrop-filter: blur(16px);
+}
+
+/* Floating blur blobs background */
+.glow-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.12;
+}
+
+[data-theme="light"] .glow-blob {
+  opacity: 0.06;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-25px) scale(1.05);
+  }
+}
+
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
+
+/* Typewriter block cursor blinking */
+.cursor-blink::after {
+  content: '|';
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  from, to { color: transparent }
+  50% { color: var(--color-neon-purple) }
+}
