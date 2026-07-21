@@ -1,8 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, ChevronUp, Cpu, Server, Search, Layers, Zap, Briefcase, ShoppingCart } from "lucide-react";
+import { 
+  ChevronDown, 
+  ChevronUp, 
+  Cpu, 
+  Server, 
+  Search, 
+  Layers, 
+  Zap, 
+  Briefcase, 
+  ShoppingCart, 
+  ExternalLink,
+  Code,
+  CheckCircle,
+  HelpCircle,
+  Play
+} from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 
 interface Project {
   id: string;
@@ -20,6 +36,7 @@ interface Project {
   demo?: string;
   icon: React.ReactNode;
   accent: string;
+  imagePath: string;
   renderArchitecture: () => React.ReactNode;
 }
 
@@ -33,7 +50,7 @@ const GithubIcon = ({ size = 16 }: { size?: number }) => (
 const PROJECTS_DATA: Project[] = [
   {
     id: "ai-inference",
-    title: "Distributed AI Inference & Real-Time Analytics Platform",
+    title: "Distributed AI Inference Platform",
     category: "Distributed Systems & Machine Learning",
     period: "Oct 2025 - Apr 2026",
     tags: ["Python", "FastAPI", "React.js", "PostgreSQL", "Redis", "Docker", "GitHub Actions", "Scikit-learn"],
@@ -48,38 +65,39 @@ const PROJECTS_DATA: Project[] = [
       { label: "Precision", value: "89%", detail: "Achieved on concurrent ML inferences" },
     ],
     github: "https://github.com/thor-thor",
-    icon: <Cpu className="text-purple-400" size={28} />,
+    icon: <Cpu className="text-purple-400" size={24} />,
     accent: "purple",
+    imagePath: "/images/project_ai_inference.png",
     renderArchitecture: () => (
-      <div className="w-full bg-void-card/90 border border-void-border rounded-xl p-6 font-mono text-xs text-txt-desc space-y-4">
-        <p className="text-sm text-purple-400 font-bold border-b border-void-border pb-1.5 flex items-center gap-1.5">
+      <div className="w-full bg-void-card/90 border border-void-border rounded-2xl p-6 font-mono text-xs text-txt-desc space-y-4 shadow-inner">
+        <p className="text-sm text-purple-400 font-bold border-b border-void-border pb-2.5 flex items-center gap-2">
           <Layers size={14} /> System Topology
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 py-2">
-          <div className="border border-void-border bg-void-card px-4 py-2 rounded text-center w-full sm:w-32 text-txt-title">
+          <div className="border border-void-border bg-void/50 px-4 py-2.5 rounded-xl text-center w-full sm:w-32 text-txt-title font-semibold shadow-sm">
             React Frontend
           </div>
-          <span className="text-txt-muted text-sm">➔</span>
-          <div className="border border-purple-500 bg-purple-950/20 px-4 py-2 rounded text-center w-full sm:w-36 text-purple-300">
+          <span className="text-txt-muted text-sm animate-pulse">➔</span>
+          <div className="border border-purple-500 bg-purple-950/20 px-4 py-2.5 rounded-xl text-center w-full sm:w-36 text-purple-300 font-semibold shadow-md shadow-purple-500/5">
             FastAPI Router
           </div>
-          <span className="text-txt-muted text-sm">➔</span>
-          <div className="flex flex-col gap-1.5 w-full sm:w-44">
-            <div className="border border-void-border bg-void-card p-1.5 rounded text-center text-[10px]">Logistic Reg. (Classify)</div>
-            <div className="border border-void-border bg-void-card p-1.5 rounded text-center text-[10px]">K-Means (Clustering)</div>
-            <div className="border border-void-border bg-void-card p-1.5 rounded text-center text-[10px]">Isolation Forest (Anomaly)</div>
+          <span className="text-txt-muted text-sm animate-pulse">➔</span>
+          <div className="flex flex-col gap-2 w-full sm:w-44">
+            <div className="border border-void-border bg-void/50 p-2 rounded-xl text-center text-[10px] hover:border-purple-400 transition-colors">Logistic Reg. (Classify)</div>
+            <div className="border border-void-border bg-void/50 p-2 rounded-xl text-center text-[10px] hover:border-purple-400 transition-colors">K-Means (Clustering)</div>
+            <div className="border border-void-border bg-void/50 p-2 rounded-xl text-center text-[10px] hover:border-purple-400 transition-colors">Isolation Forest (Anomaly)</div>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-2 border-t border-void-border pt-2 text-[10px] text-txt-muted">
-          <div>📁 Database: PostgreSQL + Index (EXPLAIN ANALYZE)</div>
-          <div>⚡ Caching: Redis key-value cache layer</div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-void-border pt-3 text-[10px] text-txt-muted">
+          <div className="flex items-center gap-1.5">📁 <span className="font-semibold text-txt-title">Database:</span> PostgreSQL + Index (EXPLAIN ANALYZE)</div>
+          <div className="flex items-center gap-1.5">⚡ <span className="font-semibold text-txt-title">Caching:</span> Redis key-value cache layer</div>
         </div>
       </div>
     ),
   },
   {
     id: "ordermesh",
-    title: "OrderMesh - Event-Driven Order Processing Pipeline",
+    title: "OrderMesh Event Pipeline",
     category: "System Architecture & Message Queues",
     period: "May 2026 - Jul 2026",
     tags: ["Python", "FastAPI", "RabbitMQ", "PostgreSQL", "Redis", "Docker", "Saga Pattern", "Microservices"],
@@ -94,30 +112,31 @@ const PROJECTS_DATA: Project[] = [
       { label: "Reliability", value: "Idempotent", detail: "Deduplication keys & DLQ retry channels" },
     ],
     github: "https://github.com/thor-thor",
-    icon: <Server className="text-emerald-400" size={28} />,
+    icon: <Server className="text-emerald-400" size={24} />,
     accent: "emerald",
+    imagePath: "/images/project_ordermesh.png",
     renderArchitecture: () => (
-      <div className="w-full bg-void-card/90 border border-void-border rounded-xl p-6 font-mono text-xs text-txt-desc space-y-4">
-        <p className="text-sm text-emerald-400 font-bold border-b border-void-border pb-1.5 flex items-center gap-1.5">
+      <div className="w-full bg-void-card/90 border border-void-border rounded-2xl p-6 font-mono text-xs text-txt-desc space-y-4 shadow-inner">
+        <p className="text-sm text-emerald-400 font-bold border-b border-void-border pb-2.5 flex items-center gap-2">
           <Layers size={14} /> Choreographed Saga Flow
         </p>
-        <div className="space-y-2 py-2">
-          <div className="flex items-center gap-2">
-            <span className="w-20 text-right text-[10px] text-txt-muted">Order Create</span>
-            <div className="border border-void-border bg-void-card px-2.5 py-1.5 rounded text-txt-title text-[10px]">Order Service</div>
-            <span className="text-emerald-400 text-sm font-bold">➔</span>
-            <div className="border border-emerald-500 bg-emerald-950/20 px-2.5 py-1.5 rounded text-emerald-300 text-[10px]">RabbitMQ Exchange</div>
+        <div className="space-y-3 py-1">
+          <div className="flex flex-col sm:flex-row items-center gap-2">
+            <span className="w-24 text-left sm:text-right text-[10px] text-txt-muted">Order Create:</span>
+            <div className="border border-void-border bg-void/50 px-3 py-1.5 rounded-xl text-txt-title text-[10px]">Order Service</div>
+            <span className="text-emerald-400 text-sm font-bold animate-pulse">➔</span>
+            <div className="border border-emerald-500 bg-emerald-950/20 px-3 py-1.5 rounded-xl text-emerald-300 text-[10px]">RabbitMQ Exchange</div>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="w-20 text-right text-[10px] text-txt-muted">Validation</span>
-            <div className="border border-void-border bg-void-card px-2.5 py-1.5 rounded text-txt-title text-[10px]">Inventory Service</div>
+          <div className="flex flex-col sm:flex-row items-center gap-2">
+            <span className="w-24 text-left sm:text-right text-[10px] text-txt-muted">Validation:</span>
+            <div className="border border-void-border bg-void/50 px-3 py-1.5 rounded-xl text-txt-title text-[10px]">Inventory Service</div>
             <span className="text-txt-muted text-sm">➔</span>
-            <div className="border border-void-border bg-void-card px-2.5 py-1.5 rounded text-txt-title text-[10px]">Payment Service</div>
-            <span className="text-red-400 text-sm font-bold">➔</span>
-            <div className="border border-red-950 bg-red-950/10 text-red-400 px-2.5 py-1.5 rounded text-[10px] font-semibold">Compensating Rollback</div>
+            <div className="border border-void-border bg-void/50 px-3 py-1.5 rounded-xl text-txt-title text-[10px]">Payment Service</div>
+            <span className="text-rose-400 text-sm font-bold">➔</span>
+            <div className="border border-rose-500/20 bg-rose-950/10 text-rose-400 px-3 py-1.5 rounded-xl text-[10px] font-semibold border-dashed border">Compensating Rollback</div>
           </div>
         </div>
-        <div className="border-t border-void-border pt-2 text-[10px] text-txt-muted">
+        <div className="border-t border-void-border pt-3 text-[10px] text-txt-muted">
           * Consumers feature exponential-backoff with dead-letter queue (DLQ) replay routing.
         </div>
       </div>
@@ -125,7 +144,7 @@ const PROJECTS_DATA: Project[] = [
   },
   {
     id: "nlp-search",
-    title: "Scalable NLP Search & Intelligent Matching System",
+    title: "Scalable NLP Vector Search",
     category: "Natural Language Processing & Data Mining",
     period: "Feb 2026 - May 2026",
     tags: ["Python", "Node.js", "PostgreSQL", "spaCy", "TF-IDF", "LLM API", "Full-Text Search", "Vector Score"],
@@ -140,31 +159,29 @@ const PROJECTS_DATA: Project[] = [
       { label: "Entities Types", value: "10+", detail: "Tracked with rate-limited API security" },
     ],
     github: "https://github.com/thor-thor",
-    icon: <Search className="text-cyan-400" size={28} />,
+    icon: <Search className="text-cyan-400" size={24} />,
     accent: "cyan",
+    imagePath: "/images/project_nlp_search.png",
     renderArchitecture: () => (
-      <div className="w-full bg-void-card/90 border border-void-border rounded-xl p-6 font-mono text-xs text-txt-desc space-y-4">
-        <p className="text-sm text-cyan-400 font-bold border-b border-void-border pb-1.5 flex items-center gap-1.5">
+      <div className="w-full bg-void-card/90 border border-void-border rounded-2xl p-6 font-mono text-xs text-txt-desc space-y-4 shadow-inner">
+        <p className="text-sm text-cyan-400 font-bold border-b border-void-border pb-2.5 flex items-center gap-2">
           <Layers size={14} /> NLP Mining Pipeline
         </p>
-        <div className="flex flex-col sm:flex-row items-stretch gap-2 py-1">
-          <div className="border border-void-border bg-void-card p-2.5 rounded text-center text-[10px] flex-1">
+        <div className="grid grid-cols-1 sm:grid-cols-4 items-center gap-2 py-1">
+          <div className="border border-void-border bg-void/50 p-2.5 rounded-xl text-center text-[10px]">
             Raw CV / Job Data
           </div>
-          <div className="flex items-center justify-center text-cyan-400 text-xs font-bold">➔</div>
-          <div className="border border-cyan-500 bg-cyan-950/10 p-2.5 rounded text-center text-[10px] flex-1 text-cyan-300">
+          <div className="border border-cyan-500 bg-cyan-950/10 p-2.5 rounded-xl text-center text-[10px] text-cyan-300">
             spaCy Entity Extractor
           </div>
-          <div className="flex items-center justify-center text-cyan-400 text-xs font-bold">➔</div>
-          <div className="border border-void-border bg-void-card p-2.5 rounded text-center text-[10px] flex-1">
-            TF-IDF Vector Scorer (Cosine)
+          <div className="border border-void-border bg-void/50 p-2.5 rounded-xl text-center text-[10px]">
+            TF-IDF Vector Cosine
           </div>
-          <div className="flex items-center justify-center text-cyan-400 text-xs font-bold">➔</div>
-          <div className="border border-void-border bg-void-card/60 p-2.5 rounded text-center text-[10px] flex-1">
+          <div className="border border-void-border bg-void/30 p-2.5 rounded-xl text-center text-[10px]">
             LLM API Ranker
           </div>
         </div>
-        <div className="border-t border-void-border pt-2 text-[10px] text-txt-muted">
+        <div className="border-t border-void-border pt-3 text-[10px] text-txt-muted">
           ⚙️ PostgreSQL: B-tree indexes, `tsvector` queries, rate-limited REST controllers.
         </div>
       </div>
@@ -172,7 +189,7 @@ const PROJECTS_DATA: Project[] = [
   },
   {
     id: "talentsphere",
-    title: "TalentSphere - AI-Powered Job Portal",
+    title: "TalentSphere AI Job Portal",
     category: "Full-Stack AI Platform",
     period: "Jun 2024 - Nov 2024",
     tags: ["React", "Node.js", "Express", "PostgreSQL", "NLP Models", "REST APIs", "JWT", "Multer"],
@@ -187,27 +204,28 @@ const PROJECTS_DATA: Project[] = [
       { label: "Access Security", value: "RBAC", detail: "Role-based control (Seeker, Recruiter, Admin)" },
     ],
     github: "https://github.com/thor-thor/TalentSphere--AI-based-Job-Portal.git",
-    icon: <Briefcase className="text-emerald-400" size={28} />,
+    icon: <Briefcase className="text-emerald-400" size={24} />,
     accent: "emerald",
+    imagePath: "/images/project_talentsphere.png",
     renderArchitecture: () => (
-      <div className="w-full bg-void-card/90 border border-void-border rounded-xl p-6 font-mono text-xs text-txt-desc space-y-4">
-        <p className="text-sm text-emerald-400 font-bold border-b border-void-border pb-1.5 flex items-center gap-1.5">
+      <div className="w-full bg-void-card/90 border border-void-border rounded-2xl p-6 font-mono text-xs text-txt-desc space-y-4 shadow-inner">
+        <p className="text-sm text-emerald-400 font-bold border-b border-void-border pb-2.5 flex items-center gap-2">
           <Layers size={14} /> TalentSphere Component Flow
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 py-2">
-          <div className="border border-void-border bg-void-card px-3 py-1.5 rounded text-center w-full sm:w-32 text-[10px] text-txt-title">
+          <div className="border border-void-border bg-void/50 px-3 py-2 rounded-xl text-center w-full sm:w-32 text-[10px] text-txt-title">
             Dashboard UI (React)
           </div>
-          <span className="text-txt-muted">➔</span>
-          <div className="border border-emerald-500 bg-emerald-950/20 px-3 py-1.5 rounded text-center w-full sm:w-36 text-emerald-300 text-[10px]">
+          <span className="text-txt-muted text-sm">➔</span>
+          <div className="border border-emerald-500 bg-emerald-950/20 px-3 py-2 rounded-xl text-center w-full sm:w-36 text-emerald-300 text-[10px] font-semibold">
             Express API (JWT)
           </div>
-          <span className="text-txt-muted">➔</span>
-          <div className="border border-void-border bg-void-card px-3 py-1.5 rounded text-center w-full sm:w-32 text-[10px]">
+          <span className="text-txt-muted text-sm">➔</span>
+          <div className="border border-void-border bg-void/50 px-3 py-2 rounded-xl text-center w-full sm:w-32 text-[10px]">
             NLP Matcher & Postgres
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-2 border-t border-void-border pt-2 text-[10px] text-txt-muted">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-void-border pt-3 text-[10px] text-txt-muted">
           <div>🎛️ Dashboards: Candidate, Recruiter, Admin views</div>
           <div>📁 Storage: Relational schema using PostgreSQL</div>
         </div>
@@ -216,7 +234,7 @@ const PROJECTS_DATA: Project[] = [
   },
   {
     id: "luxemart",
-    title: "LuxeMart - Full-Stack E-Commerce Platform",
+    title: "LuxeMart E-Commerce Platform",
     category: "Full-Stack Web Application",
     period: "Jan 2025 - Apr 2025",
     tags: ["React", "FastAPI", "PostgreSQL", "JWT Sessions", "REST APIs", "AI Product Feeds", "Tailwind CSS"],
@@ -231,27 +249,28 @@ const PROJECTS_DATA: Project[] = [
       { label: "Data Pipeline", value: "Async", detail: "FastAPI non-blocking worker queries" },
     ],
     github: "https://github.com/thor-thor/LuxeMart-AI-Ecommerce.git",
-    icon: <ShoppingCart className="text-cyan-400" size={28} />,
+    icon: <ShoppingCart className="text-cyan-400" size={24} />,
     accent: "cyan",
+    imagePath: "/images/project_luxemart.png",
     renderArchitecture: () => (
-      <div className="w-full bg-void-card/90 border border-void-border rounded-xl p-6 font-mono text-xs text-txt-desc space-y-4">
-        <p className="text-sm text-cyan-400 font-bold border-b border-void-border pb-1.5 flex items-center gap-1.5">
+      <div className="w-full bg-void-card/90 border border-void-border rounded-2xl p-6 font-mono text-xs text-txt-desc space-y-4 shadow-inner">
+        <p className="text-sm text-cyan-400 font-bold border-b border-void-border pb-2.5 flex items-center gap-2">
           <Layers size={14} /> LuxeMart Routing Architecture
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 py-2">
-          <div className="border border-void-border bg-void-card px-3 py-1.5 rounded text-center w-full sm:w-32 text-[10px] text-txt-title">
+          <div className="border border-void-border bg-void/50 px-3 py-2 rounded-xl text-center w-full sm:w-32 text-[10px] text-txt-title">
             React App (Catalog/Cart)
           </div>
-          <span className="text-txt-muted">➔</span>
-          <div className="border border-cyan-500 bg-cyan-950/20 px-3 py-1.5 rounded text-center w-full sm:w-36 text-cyan-300 text-[10px]">
+          <span className="text-txt-muted text-sm">➔</span>
+          <div className="border border-cyan-500 bg-cyan-950/20 px-3 py-2 rounded-xl text-center w-full sm:w-36 text-cyan-300 text-[10px] font-semibold">
             FastAPI Auth / Order Routes
           </div>
-          <span className="text-txt-muted">➔</span>
-          <div className="border border-void-border bg-void-card px-3 py-1.5 rounded text-center w-full sm:w-32 text-[10px]">
+          <span className="text-txt-muted text-sm">➔</span>
+          <div className="border border-void-border bg-void/50 px-3 py-2 rounded-xl text-center w-full sm:w-32 text-[10px]">
             PostgreSQL DB Schema
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-2 border-t border-void-border pt-2 text-[10px] text-txt-muted">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-void-border pt-3 text-[10px] text-txt-muted">
           <div>🛍️ Features: Cart, Wishlist, Product Catalog, Filters</div>
           <div>🛡️ Security: Password hashing, sanitized inputs, JWT auth</div>
         </div>
@@ -261,176 +280,251 @@ const PROJECTS_DATA: Project[] = [
 ];
 
 export default function ProjectCard() {
-  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<{ [key: string]: "blueprint" | "challenges" | "process" }>({
+    "ai-inference": "blueprint",
+    "ordermesh": "blueprint",
+    "nlp-search": "blueprint",
+    "talentsphere": "blueprint",
+    "luxemart": "blueprint"
+  });
 
-  const toggleExpand = (id: string) => {
-    setExpandedId((prev) => (prev === id ? null : id));
+  const setTab = (projectId: string, tab: "blueprint" | "challenges" | "process") => {
+    setActiveTab(prev => ({ ...prev, [projectId]: tab }));
   };
 
   return (
-    <div className="grid grid-cols-1 gap-12">
-      {PROJECTS_DATA.map((project) => {
-        const isExpanded = expandedId === project.id;
-        const colorBorderClass = 
-          project.accent === "purple" ? "hover:border-purple-500/40" :
-          project.accent === "emerald" ? "hover:border-emerald-500/40" :
-          "hover:border-cyan-500/40";
-
+    <div className="space-y-32">
+      {PROJECTS_DATA.map((project, idx) => {
+        const isAlternate = idx % 2 === 1;
+        const currentTab = activeTab[project.id];
+        
         const textAccentClass = 
           project.accent === "purple" ? "text-purple-400" :
           project.accent === "emerald" ? "text-emerald-400" :
           "text-cyan-400";
 
-        const accentGlow = 
-          project.accent === "purple" ? "shadow-purple-500/5 border-purple-500/10" :
-          project.accent === "emerald" ? "shadow-emerald-500/5 border-emerald-500/10" :
-          "shadow-cyan-500/5 border-cyan-500/10";
+        const bgGlowClass = 
+          project.accent === "purple" ? "group-hover:shadow-purple-500/5 border-purple-500/10" :
+          project.accent === "emerald" ? "group-hover:shadow-emerald-500/5 border-emerald-500/10" :
+          "group-hover:shadow-cyan-500/5 border-cyan-500/10";
+
+        const accentBorder = 
+          project.accent === "purple" ? "border-purple-500/30" :
+          project.accent === "emerald" ? "border-emerald-500/30" :
+          "border-cyan-500/30";
+
+        const accentBg = 
+          project.accent === "purple" ? "bg-purple-500/10 text-purple-300" :
+          project.accent === "emerald" ? "bg-emerald-500/10 text-emerald-300" :
+          "bg-cyan-500/10 text-cyan-300";
 
         return (
-          <div
-            key={project.id}
-            className={`w-full bg-void-card border border-void-border rounded-3xl overflow-hidden shadow-xl transition-all duration-300 ${colorBorderClass} ${isExpanded ? "ring-1 ring-purple-500/20" : ""}`}
+          <section 
+            key={project.id} 
+            className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start"
           >
-            {/* Header Content */}
-            <div className="p-8 md:p-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-              <div className="flex gap-5 items-start">
-                <div className={`p-4.5 rounded-2xl bg-void-card border ${accentGlow} flex items-center justify-center shrink-0`}>
+            {/* Left/Right Text Content (Col-5 or Col-6 depending on layout) */}
+            <div className={`lg:col-span-6 space-y-6 text-left flex flex-col justify-center ${isAlternate ? "lg:order-2" : ""}`}>
+              <div className="space-y-3">
+                <span className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-mono font-bold uppercase tracking-wider ${accentBg}`}>
                   {project.icon}
-                </div>
-                <div className="space-y-1.5 text-left">
-                  <span className={`text-xs md:text-sm font-extrabold uppercase tracking-widest ${textAccentClass}`}>
-                    {project.category}
-                  </span>
-                  <h4 className="text-2xl sm:text-3xl font-extrabold text-txt-title leading-tight font-display">
-                    {project.title}
-                  </h4>
-                  <p className="text-txt-muted text-sm font-mono">{project.period}</p>
-                </div>
+                  {project.category}
+                </span>
+                <h3 className="text-[22px] sm:text-2xl font-extrabold text-txt-title tracking-tight font-display leading-tight">
+                  {project.title}
+                </h3>
+                <p className="text-txt-muted text-xs font-mono font-semibold">{project.period}</p>
               </div>
 
-              <div className="flex items-center gap-4 w-full md:w-auto">
+              <p className="text-txt-desc text-base leading-relaxed font-medium">
+                {project.description}
+              </p>
+
+              {/* Technologies list */}
+              <div className="flex flex-wrap gap-2 pt-2">
+                {project.tags.map((tag) => (
+                  <span 
+                    key={tag} 
+                    className="text-[13px] font-semibold font-mono text-txt-desc bg-void/50 border border-void-border px-3 py-1.5 rounded-xl"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex flex-wrap items-center gap-4 pt-3">
                 <a
                   href={project.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex-1 md:flex-none flex items-center justify-center gap-2 px-5 py-3 border border-void-border hover:border-void-border-hover bg-void-card rounded-xl text-txt-desc hover:text-txt-title text-sm font-semibold transition-all"
+                  className="flex items-center gap-2 px-5 py-3 border border-void-border hover:border-void-border-hover bg-void-card/50 text-txt-desc hover:text-txt-title rounded-xl text-sm font-bold font-mono transition-all"
                 >
-                  <GithubIcon size={16} />
-                  <span>GitHub</span>
+                  <GithubIcon size={14} />
+                  <span>Repository Link</span>
                 </a>
-                <button
-                  onClick={() => toggleExpand(project.id)}
-                  className={`flex-1 md:flex-none flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold border ${isExpanded ? "bg-purple-500 border-purple-500 text-white" : "border-void-border text-txt-desc bg-void-card hover:bg-void-card/65"} transition-all duration-300`}
-                >
-                  <span>{isExpanded ? "Collapse" : "Blueprint"}</span>
-                  {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-                </button>
+                
+                {project.demo && (
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-purple-500/20 to-cyan-500/20 border border-purple-500/30 text-txt-title hover:text-white rounded-xl text-sm font-bold font-mono transition-all hover:bg-gradient-to-r hover:from-purple-500/30 hover:to-cyan-500/30"
+                  >
+                    <ExternalLink size={14} className="text-cyan-400" />
+                    <span>Launch Systems Demo</span>
+                  </a>
+                )}
               </div>
-            </div>
 
-            {/* Quick description & tech list */}
-            <div className="px-8 md:px-10 pb-8 border-b border-void-border">
-              <p className="text-txt-desc text-lg leading-relaxed max-w-5xl text-left">
-                {project.description}
-              </p>
-              <div className="flex flex-wrap gap-2.5 mt-5">
-                {project.tags.map((t) => (
-                  <span key={t} className="text-sm font-semibold font-mono text-txt-muted bg-void border border-void-border px-3 py-1 rounded-md">
-                    {t}
-                  </span>
+              {/* Performance Metrics badging */}
+              <div className="grid grid-cols-3 gap-4 pt-6 border-t border-void-border">
+                {project.metrics.map((metric, index) => (
+                  <div key={index} className="space-y-1">
+                    <p className="text-[10px] font-bold font-mono text-txt-muted uppercase tracking-wider">{metric.label}</p>
+                    <p className={`text-base font-black tracking-tight ${textAccentClass}`}>{metric.value}</p>
+                    <p className="text-[9px] text-txt-desc leading-tight font-medium">{metric.detail}</p>
+                  </div>
                 ))}
               </div>
             </div>
 
-            {/* Expandable Technical Sheets */}
-            <AnimatePresence>
-              {isExpanded && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.35, ease: "easeInOut" }}
-                  className="overflow-hidden"
-                >
-                  <div className="p-8 md:p-10 bg-void-card border-t border-void-border space-y-8">
-                    {/* Grid showing metrics & Details */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                      {/* Problem / Solution Column */}
-                      <div className="md:col-span-2 space-y-5 text-left leading-relaxed">
-                        <div className="space-y-2">
-                          <h5 className="text-sm font-bold text-txt-muted uppercase tracking-wider flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
-                            Engineering Challenge
-                          </h5>
-                          <p className="text-txt-desc text-base sm:text-lg pl-4 border-l border-red-500/20 leading-relaxed">
-                            {project.problem}
-                          </p>
-                        </div>
-                        <div className="space-y-2 pt-2">
-                          <h5 className="text-sm font-bold text-txt-muted uppercase tracking-wider flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                            Solution &amp; Implementation
-                          </h5>
-                          <p className="text-txt-desc text-base sm:text-lg pl-4 border-l border-emerald-500/20 leading-relaxed">
-                            {project.solution}
-                          </p>
-                        </div>
-                        <div className="space-y-2 pt-2">
-                          <h5 className="text-sm font-bold text-txt-muted uppercase tracking-wider flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
-                            Technical Bottleneck Solved
-                          </h5>
-                          <p className="text-txt-desc text-base sm:text-lg pl-4 border-l border-purple-500/20 leading-relaxed">
-                            {project.challenges}
-                          </p>
-                        </div>
-                        <div className="space-y-2 pt-2">
-                          <h5 className="text-sm font-bold text-txt-muted uppercase tracking-wider flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                            My Contributions
-                          </h5>
-                          <p className="text-txt-desc text-base sm:text-lg pl-4 border-l border-cyan-500/20 leading-relaxed">
-                            {project.contributions}
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* Performance Metrics Column */}
-                      <div className="bg-void-card border border-void-border p-6 rounded-2xl space-y-4">
-                        <h5 className="text-sm font-bold text-txt-muted uppercase tracking-wider flex items-center gap-1.5 border-b border-void-border pb-2.5 text-left">
-                          <Zap size={14} className="text-amber-400" />
-                          System Metrics
-                        </h5>
-                        <div className="space-y-5 text-left">
-                          {project.metrics.map((metric, mIdx) => (
-                            <div key={mIdx} className="flex justify-between items-start gap-4">
-                              <div>
-                                <p className="text-txt-title font-bold text-sm leading-snug">{metric.label}</p>
-                                <p className="text-xs text-txt-muted mt-0.5 leading-snug">{metric.detail}</p>
-                              </div>
-                              <span className={`font-mono text-sm font-bold bg-void-card px-2.5 py-1 rounded border border-void-border shrink-0 ${textAccentClass}`}>
-                                {metric.value}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Architecture diagram section */}
-                    <div className="space-y-3.5">
-                      <h5 className="text-sm font-bold text-txt-muted uppercase tracking-wider text-left">
-                        Architecture Blueprint Flowchart
-                      </h5>
-                      {project.renderArchitecture()}
-                    </div>
+            {/* Right/Left Image Showcase Mockup & Diagnostic Tabs (Col-6) */}
+            <div className={`lg:col-span-6 space-y-6 w-full ${isAlternate ? "lg:order-1" : ""}`}>
+              {/* Premium Simulated Device/Browser frame containing generated visual */}
+              <motion.div 
+                whileHover={{ y: -5 }}
+                transition={{ duration: 0.3 }}
+                className={`relative rounded-3xl overflow-hidden border border-void-border bg-void shadow-2xl group transition-all duration-300 ${bgGlowClass}`}
+              >
+                {/* Browser top chrome */}
+                <div className="bg-void-card/90 px-4 py-3 flex items-center gap-2 border-b border-void-border/80 relative z-10">
+                  <div className="flex gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-rose-500/40" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-500/40" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/40" />
                   </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+                  <div className="mx-auto bg-void/50 text-[10px] text-txt-muted font-mono px-6 py-1 rounded-lg border border-void-border max-w-[200px] sm:max-w-[300px] truncate select-none">
+                    https://dev.rajeshjindam/{project.id}
+                  </div>
+                </div>
+
+                {/* Display mockup picture */}
+                <div className="relative aspect-[16/10] w-full bg-zinc-950 overflow-hidden">
+                  <Image 
+                    src={project.imagePath} 
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover group-hover:scale-[1.02] transition-transform duration-700 select-none opacity-85 hover:opacity-100"
+                    priority
+                  />
+                  
+                  {/* Decorative glowing overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-void via-transparent to-transparent opacity-20 pointer-events-none" />
+                </div>
+              </motion.div>
+
+              {/* Sub-tab analytics decks for system blueprint flows, engineering challenges, results */}
+              <div className="bg-void-card/60 backdrop-blur-md border border-void-border rounded-3xl p-5 shadow-xl space-y-4">
+                {/* Tab Switch Headers */}
+                <div className="flex items-center gap-2 border-b border-void-border pb-3 text-xs sm:text-sm font-mono font-bold">
+                  <button 
+                    onClick={() => setTab(project.id, "blueprint")}
+                    className={`px-4 py-2 rounded-xl transition-all ${currentTab === "blueprint" ? "bg-void border border-void-border text-txt-title shadow-sm" : "text-txt-desc hover:text-txt-title"}`}
+                  >
+                    System Flowchart
+                  </button>
+                  <button 
+                    onClick={() => setTab(project.id, "challenges")}
+                    className={`px-4 py-2 rounded-xl transition-all ${currentTab === "challenges" ? "bg-void border border-void-border text-txt-title shadow-sm" : "text-txt-desc hover:text-txt-title"}`}
+                  >
+                    System Bottlenecks
+                  </button>
+                  <button 
+                    onClick={() => setTab(project.id, "process")}
+                    className={`px-4 py-2 rounded-xl transition-all ${currentTab === "process" ? "bg-void border border-void-border text-txt-title shadow-sm" : "text-txt-desc hover:text-txt-title"}`}
+                  >
+                    Implementation Path
+                  </button>
+                </div>
+
+                {/* Tab content areas */}
+                <div className="text-left font-mono">
+                  <AnimatePresence mode="wait">
+                    {currentTab === "blueprint" && (
+                      <motion.div
+                        key="blueprint"
+                        initial={{ opacity: 0, y: 5 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 5 }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        {project.renderArchitecture()}
+                      </motion.div>
+                    )}
+
+                    {currentTab === "challenges" && (
+                      <motion.div
+                        key="challenges"
+                        initial={{ opacity: 0, y: 5 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 5 }}
+                        transition={{ duration: 0.2 }}
+                        className="space-y-4 text-xs leading-relaxed text-txt-desc"
+                      >
+                        <div className="space-y-1.5">
+                          <p className="font-bold text-rose-400 uppercase tracking-widest flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
+                            The Scalability Obstacle
+                          </p>
+                          <p className="pl-3 border-l border-rose-500/20">{project.problem}</p>
+                        </div>
+
+                        <div className="space-y-1.5 pt-2">
+                          <p className="font-bold text-yellow-400 uppercase tracking-widest flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-yellow-400" />
+                            Technical Bottleneck Solved
+                          </p>
+                          <p className="pl-3 border-l border-yellow-500/20">{project.challenges}</p>
+                        </div>
+                      </motion.div>
+                    )}
+
+                    {currentTab === "process" && (
+                      <motion.div
+                        key="process"
+                        initial={{ opacity: 0, y: 5 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 5 }}
+                        transition={{ duration: 0.2 }}
+                        className="space-y-4 text-xs leading-relaxed text-txt-desc"
+                      >
+                        <div className="space-y-1.5">
+                          <p className="font-bold text-emerald-400 uppercase tracking-widest flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                            Solution Framework
+                          </p>
+                          <p className="pl-3 border-l border-emerald-500/20">{project.solution}</p>
+                        </div>
+
+                        <div className="space-y-1.5 pt-2">
+                          <p className="font-bold text-cyan-400 uppercase tracking-widest flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+                            Engineering Operations Shipped
+                          </p>
+                          <p className="pl-3 border-l border-cyan-500/20">{project.contributions}</p>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </div>
+            </div>
+          </section>
         );
       })}
     </div>
   );
 }
+

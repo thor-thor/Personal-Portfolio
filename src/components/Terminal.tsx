@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { Terminal as TerminalIcon } from "lucide-react";
+import { Terminal as TerminalIcon, Sparkles } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 interface CommandLog {
   command: string;
@@ -14,9 +15,19 @@ export default function Terminal() {
     {
       command: "system-init",
       output: (
-        <div className="space-y-1">
-          <p className="text-purple-400 font-bold">🚀 Rajesh Jindam Terminal Shell v1.0.2 initialized...</p>
-          <p className="text-zinc-400 text-xs">Type <span className="text-cyan-400 font-semibold">help</span> to list available commands and navigate the system.</p>
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-2">
+            <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+            <p className="text-emerald-400 font-mono text-xs font-bold uppercase tracking-wider">
+              System initialization complete
+            </p>
+          </div>
+          <p className="text-txt-desc text-xs font-mono">
+            Welcome to the terminal dashboard of <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400 font-bold">Rajesh Jindam</span>.
+          </p>
+          <p className="text-txt-muted text-[11px] font-mono">
+            Type <span className="text-cyan-400 font-semibold underline underline-offset-2">help</span> to list operational directives.
+          </p>
         </div>
       ),
     },
@@ -43,105 +54,119 @@ export default function Terminal() {
     switch (trimmed) {
       case "help":
         response = (
-          <div className="grid grid-cols-2 gap-2 text-xs text-zinc-300">
-            <div><span className="text-purple-400 font-semibold">about</span> - Who is Rajesh?</div>
-            <div><span className="text-purple-400 font-semibold">skills</span> - Professional toolkit</div>
-            <div><span className="text-purple-400 font-semibold">projects</span> - Production-grade systems</div>
-            <div><span className="text-purple-400 font-semibold">experience</span> - Internship & Research</div>
-            <div><span className="text-purple-400 font-semibold">dsa</span> - DSA & Problem Solving stats</div>
-            <div><span className="text-purple-400 font-semibold">contact</span> - Let&apos;s connect</div>
-            <div><span className="text-purple-400 font-semibold">system</span> - Latency & threadpool diagnostics</div>
-            <div><span className="text-purple-400 font-semibold">clear</span> - Clear output logs</div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-xs text-txt-desc font-mono pt-1">
+            <div><span className="text-purple-400 font-bold">about</span> <span className="text-txt-muted">-</span> Profile details</div>
+            <div><span className="text-purple-400 font-bold">skills</span> <span className="text-txt-muted">-</span> Tech stack integrations</div>
+            <div><span className="text-purple-400 font-bold">projects</span> <span className="text-txt-muted">-</span> Production blueprint keys</div>
+            <div><span className="text-purple-400 font-bold">experience</span> <span className="text-txt-muted">-</span> Research & milestones</div>
+            <div><span className="text-purple-400 font-bold">dsa</span> <span className="text-txt-muted">-</span> Algorithmic stats</div>
+            <div><span className="text-purple-400 font-bold">contact</span> <span className="text-txt-muted">-</span> Access credentials</div>
+            <div><span className="text-purple-400 font-bold">system</span> <span className="text-txt-muted">-</span> Diagnostic telemetry</div>
+            <div><span className="text-purple-400 font-bold">clear</span> <span className="text-txt-muted">-</span> Reset console log</div>
           </div>
         );
         break;
       case "about":
         response = (
-          <p className="text-zinc-300 leading-relaxed text-xs">
-            Rajesh Jindam is a penultimate-year MCA student at KJEI&apos;s Trinity Academy of Engineering with a B.Sc. in Computer Science (2nd Rank). He specializes in Distributed Systems, AI/ML engineering, and low-latency REST APIs. Passionate about solving complex structural and concurrency challenges at scale.
-          </p>
+          <div className="space-y-1 text-xs text-txt-desc leading-relaxed font-mono">
+            <p>
+              <span className="text-cyan-400 font-semibold">Candidate:</span> Rajesh Jindam
+            </p>
+            <p>
+              <span className="text-cyan-400 font-semibold">Specialization:</span> High-Concurrency Architectures & Distributed inference
+            </p>
+            <p className="text-txt-muted">
+              MCA candidate with proven abilities in async event orchestration, deep learning research, and database lookup optimizations (sub-100ms vector matches).
+            </p>
+          </div>
         );
         break;
       case "skills":
         response = (
-          <div className="space-y-2 text-xs">
-            <p className="text-cyan-400 font-semibold">🔧 Technical Arsenal:</p>
-            <div>
-              <span className="text-zinc-400 font-medium">Languages:</span> Python, Java, C++, SQL, Go (basic), JS
-            </div>
-            <div>
-              <span className="text-zinc-400 font-medium">Backend & Distributed:</span> FastAPI, RabbitMQ, Redis, Node.js, Express, Microservices (Saga Pattern)
-            </div>
-            <div>
-              <span className="text-zinc-400 font-medium">AI & ML:</span> Scikit-Learn, spaCy NLP, LLM APIs, LangChain, RAG architectures
-            </div>
-            <div>
-              <span className="text-zinc-400 font-medium">Storage & Tools:</span> PostgreSQL (Query tuning), MongoDB, Docker, Git, GH Actions
+          <div className="space-y-2 text-xs text-txt-desc font-mono">
+            <p className="text-cyan-400 font-bold flex items-center gap-1.5">
+              <Sparkles size={12} className="text-cyan-400" /> Loaded Kernels & Tech Stack:
+            </p>
+            <div className="space-y-1 pl-3 border-l border-void-border">
+              <div><span className="text-purple-400 font-semibold">Languages:</span> Python, Java, C++, SQL, Go, JS</div>
+              <div><span className="text-purple-400 font-semibold">Backend:</span> FastAPI, RabbitMQ, Redis, Node.js, Express (Saga Orchestrations)</div>
+              <div><span className="text-purple-400 font-semibold">AI/ML:</span> spaCy NLP, Scikit-Learn, LLM APIs, LangChain, RAG Systems</div>
+              <div><span className="text-purple-400 font-semibold">Infrastructure:</span> PostgreSQL (EXPLAIN ANALYZE), MongoDB, Docker, CI/CD Actions</div>
             </div>
           </div>
         );
         break;
       case "projects":
         response = (
-          <div className="space-y-2 text-xs">
-            <p className="text-green-400 font-semibold">📁 Core Engineering Projects:</p>
-            <div>
-              <p className="text-purple-400 font-medium">1. Distributed AI Inference & Analytics Platform</p>
-              <p className="text-zinc-400">Multi-service ML server. Latency reduced by 40% (Redis/Explain Analyze). 89% Precision.</p>
-            </div>
-            <div>
-              <p className="text-purple-400 font-medium">2. OrderMesh - Choreographed Saga Microservices</p>
-              <p className="text-zinc-400">RabbitMQ event pipeline across 4 services. Exponential retry & dead-letter replay logs.</p>
-            </div>
-            <div>
-              <p className="text-purple-400 font-medium">3. NLP Search & Intelligent Match Pipeline</p>
-              <p className="text-zinc-400">spaCy + TF-IDF match with full-text tsvector indexes (sub-100ms matches).</p>
+          <div className="space-y-2.5 text-xs text-txt-desc font-mono">
+            <p className="text-emerald-400 font-bold">⚙️ Live Production Blueprint Records:</p>
+            <div className="space-y-1.5 pl-3 border-l border-emerald-500/20">
+              <div>
+                <p className="text-purple-300 font-semibold">1. Distributed AI Inference & Analytics</p>
+                <p className="text-txt-muted text-[11px]">Async FastAPI + Redis thread pooling. P95 latency -40%.</p>
+              </div>
+              <div>
+                <p className="text-purple-300 font-semibold">2. OrderMesh Event Pipeline</p>
+                <p className="text-txt-muted text-[11px]">Saga Pattern microservices via RabbitMQ. Dead-letter queue retries.</p>
+              </div>
+              <div>
+                <p className="text-purple-300 font-semibold">3. Scalable NLP Vector Search</p>
+                <p className="text-txt-muted text-[11px]">spaCy + TF-IDF with PostgreSQL tsvector indexing. Sub-100ms lookups.</p>
+              </div>
             </div>
           </div>
         );
         break;
       case "experience":
         response = (
-          <div className="space-y-2 text-xs text-zinc-300">
-            <p className="text-cyan-400 font-semibold">💼 Work & Research Timeline:</p>
-            <div>
-              <span className="text-emerald-400">[2024 - 2025]</span> <span className="font-semibold text-purple-400">Deep Learning Researcher</span> (Under Review: IJITCS) - CNN & Transformer performance benchmarking.
-            </div>
-            <div>
-              <span className="text-emerald-400">[2024 - 2025]</span> <span className="font-semibold text-purple-400">Software Developer Intern</span> (NewSoft Solutions) - Built 10+ dashboard components, API debugging.
+          <div className="space-y-2 text-xs text-txt-desc font-mono">
+            <p className="text-purple-400 font-bold">💼 Active Milestone Registries:</p>
+            <div className="space-y-2 pl-3 border-l border-purple-500/25">
+              <div>
+                <span className="text-cyan-400">[2024-2025] DL Research Paper</span>
+                <span className="text-txt-muted block">CNN & Transformer latency benchmarking. Published in SPPU Int Journal.</span>
+              </div>
+              <div>
+                <span className="text-emerald-400">[2024-2025] Software Intern</span>
+                <span className="text-txt-muted block">NewSoft Solutions. Frontend integration of API queries & dashboard rendering.</span>
+              </div>
             </div>
           </div>
         );
         break;
       case "dsa":
         response = (
-          <div className="space-y-1 text-xs">
-            <p className="text-amber-400 font-semibold">🏆 Problem Solving Metrics:</p>
-            <p className="text-zinc-300">- LeetCode problems solved: <span className="text-green-400 font-bold">200+</span></p>
-            <p className="text-zinc-300">- Core Lists Completed: <span className="text-green-400 font-bold">Blind 75</span> & LinkedIn Series</p>
-            <p className="text-zinc-300">- CS Foundations: Data Structures & Algorithms, Distributed Systems, Concurrency, Performance Profiling</p>
+          <div className="space-y-1.5 text-xs text-txt-desc font-mono">
+            <p className="text-amber-400 font-bold">📊 Algorithmic Metrics:</p>
+            <p>Solved Problems: <span className="text-emerald-400 font-semibold">200+ (LeetCode)</span></p>
+            <p>Curated Lists: <span className="text-cyan-400 font-semibold">Blind 75 & LinkedIn Series</span></p>
+            <p className="text-txt-muted">Core competency: Graph Theory, Dynamic Programming, Multithreaded systems evaluation.</p>
           </div>
         );
         break;
       case "contact":
         response = (
-          <div className="space-y-1 text-xs text-zinc-300">
-            <p>📧 Email: <a href="mailto:rajeshjindam1803@gmail.com" className="text-purple-400 underline">rajeshjindam1803@gmail.com</a></p>
-            <p>📱 Phone: <a href="tel:+918688461228" className="text-purple-400 underline">+91 86884 61228</a></p>
-            <p>🐙 GitHub: <a href="https://github.com/thor-thor" target="_blank" rel="noreferrer" className="text-purple-400 underline">github.com/thor-thor</a></p>
-            <p>💼 LinkedIn: <a href="https://www.linkedin.com/in/rajesh-jindam-4570a2264" target="_blank" rel="noreferrer" className="text-purple-400 underline">linkedin.com/in/rajesh-jindam</a></p>
+          <div className="space-y-1 text-xs text-txt-desc font-mono">
+            <p>📩 Email: <a href="mailto:rajeshjindam1803@gmail.com" className="text-purple-400 hover:underline">rajeshjindam1803@gmail.com</a></p>
+            <p>📞 Phone: <a href="tel:+918688461228" className="text-cyan-400 hover:underline">+91 86884 61228</a></p>
+            <p>🐙 GitHub: <a href="https://github.com/thor-thor" target="_blank" rel="noreferrer" className="text-emerald-400 hover:underline">github.com/thor-thor</a></p>
+            <p>💼 LinkedIn: <a href="https://www.linkedin.com/in/rajesh-jindam-4570a2264" target="_blank" rel="noreferrer" className="text-purple-400 hover:underline">linkedin.com/in/rajesh-jindam</a></p>
           </div>
         );
         break;
       case "system":
         response = (
-          <div className="space-y-1 font-mono text-[10px] text-zinc-400">
-            <p className="text-green-400 font-bold">SYSTEM STATUS: OPTIMAL</p>
-            <p>[+] Microservice pool size: 3 nodes (active)</p>
-            <p>[+] Redis cache hit ratio: 94.2%</p>
-            <p>[+] OrderMesh RabbitMQ channel load: 0.12 msgs/sec</p>
-            <p>[+] Distributed AI Inference P95 latency: 48ms</p>
-            <p>[+] spaCy NLP parsing delay: 12ms</p>
+          <div className="space-y-1 text-[11px] text-txt-desc font-mono">
+            <p className="text-emerald-400 font-bold flex items-center gap-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-ping" />
+              STATUS: NOMINAL (OPTIMAL CLOUD LOAD)
+            </p>
+            <div className="grid grid-cols-2 gap-2 text-txt-muted pt-1">
+              <div>[+] Thread Pool: <span className="text-txt-title">Healthy</span></div>
+              <div>[+] DB Match: <span className="text-cyan-400">&lt;100ms</span></div>
+              <div>[+] Cache Hit: <span className="text-purple-400">94.2% (Redis)</span></div>
+              <div>[+] Saga Pipeline: <span className="text-emerald-400">Idempotent</span></div>
+            </div>
           </div>
         );
         break;
@@ -150,8 +175,8 @@ export default function Terminal() {
         return;
       default:
         response = (
-          <p className="text-red-400 text-xs">
-            Command not found: <span className="font-semibold">{trimmed}</span>. Type <span className="text-cyan-400 underline">help</span> for options.
+          <p className="text-rose-400 text-xs font-mono">
+            Directive not recognized: <span className="font-bold underline">{trimmed}</span>. Type <span className="text-cyan-400 font-bold underline cursor-pointer" onClick={() => handleCommand("help")}>help</span>.
           </p>
         );
     }
@@ -169,42 +194,50 @@ export default function Terminal() {
   return (
     <div 
       onClick={focusInput}
-      className="w-full max-w-2xl bg-zinc-950/80 backdrop-blur-xl border border-purple-500/25 rounded-2xl overflow-hidden shadow-2xl shadow-purple-500/10 font-mono text-sm cursor-text"
+      className="w-full max-w-xl bg-void-card/90 backdrop-blur-xl border border-void-border rounded-2xl overflow-hidden shadow-2xl shadow-purple-500/5 hover:border-void-border-hover transition-all duration-300 font-mono text-sm cursor-text"
     >
-      {/* Top Bar */}
-      <div className="bg-zinc-900/90 px-4 py-3 flex items-center justify-between border-b border-zinc-800">
-        <div className="flex items-center gap-2">
-          <div className="w-3 h-3 rounded-full bg-red-500/80" />
-          <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-          <div className="w-3 h-3 rounded-full bg-green-500/80" />
+      {/* Top Windows Chrome Bar */}
+      <div className="bg-void/80 px-4 py-3 flex items-center justify-between border-b border-void-border">
+        <div className="flex items-center gap-1.5">
+          <div className="w-2.5 h-2.5 rounded-full bg-rose-500/60 hover:bg-rose-500 transition-colors" />
+          <div className="w-2.5 h-2.5 rounded-full bg-amber-500/60 hover:bg-amber-500 transition-colors" />
+          <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/60 hover:bg-emerald-500 transition-colors" />
         </div>
-        <div className="flex items-center gap-1.5 text-zinc-400 text-xs font-semibold">
+        <div className="flex items-center gap-1.5 text-txt-desc text-xs font-semibold">
           <TerminalIcon size={12} className="text-purple-400" />
-          <span>rajesh-jindam-shell</span>
+          <span className="tracking-wide">rajesh-jindam-shell</span>
         </div>
-        <div className="w-12" /> {/* spacer */}
+        <div className="w-10" />
       </div>
 
       {/* Terminal Content Body */}
       <div 
         ref={containerRef}
-        className="p-5 h-[260px] overflow-y-auto space-y-3 scrollbar-thin scrollbar-thumb-purple-900 scrollbar-track-transparent text-left"
+        className="p-5 h-[270px] overflow-y-auto space-y-3.5 scrollbar-thin scrollbar-thumb-purple-900/50 scrollbar-track-transparent text-left"
       >
-        {history.map((log, index) => (
-          <div key={index} className="space-y-1">
-            {log.command !== "system-init" && (
-              <div className="flex items-center gap-2 text-purple-400">
-                <span>$</span>
-                <span className="text-white font-semibold">{log.command}</span>
-              </div>
-            )}
-            <div>{log.output}</div>
-          </div>
-        ))}
+        <AnimatePresence>
+          {history.map((log, index) => (
+            <motion.div 
+              key={index} 
+              initial={{ opacity: 0, y: 5 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.2 }}
+              className="space-y-1"
+            >
+              {log.command !== "system-init" && (
+                <div className="flex items-center gap-2 text-purple-400 font-semibold text-xs">
+                  <span>rj@dev-shell:~$</span>
+                  <span className="text-txt-title">{log.command}</span>
+                </div>
+              )}
+              <div className="pl-1">{log.output}</div>
+            </motion.div>
+          ))}
+        </AnimatePresence>
 
         {/* Input line */}
-        <div className="flex items-center gap-2 text-zinc-300 pt-1">
-          <span className="text-purple-400 font-bold">$</span>
+        <div className="flex items-center gap-2 text-txt-desc pt-1 text-xs">
+          <span className="text-purple-400 font-semibold">rj@dev-shell:~$</span>
           <div className="flex-1 flex items-center relative">
             <input
               ref={inputRef}
@@ -212,7 +245,7 @@ export default function Terminal() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
-              className="w-full bg-transparent outline-none border-none text-white focus:ring-0 p-0 m-0"
+              className="w-full bg-transparent outline-none border-none text-txt-title focus:ring-0 p-0 m-0 font-mono"
               autoFocus
               maxLength={40}
               placeholder="type help..."
@@ -223,3 +256,4 @@ export default function Terminal() {
     </div>
   );
 }
+

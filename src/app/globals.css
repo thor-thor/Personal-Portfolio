@@ -1,11 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-plus-jakarta), var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-display: var(--font-space-grotesk), sans-serif;
   
   --color-void: var(--bg-page);
   --color-void-card: var(--bg-surface);
+  --color-void-card-hover: var(--bg-surface-hover);
   --color-void-border: var(--border-color);
   --color-void-border-hover: var(--border-hover-color);
   
@@ -22,22 +23,24 @@
 
 /* Default Dark Mode Custom Variables */
 :root {
-  --bg-page: #030307;
-  --bg-surface: #090915;
+  --bg-page: #020205;
+  --bg-surface: #07070e;
+  --bg-surface-hover: #0c0c17;
   --border-color: rgba(99, 102, 241, 0.08);
-  --border-hover-color: rgba(99, 102, 241, 0.25);
+  --border-hover-color: rgba(99, 102, 241, 0.20);
   
   --txt-title: #ffffff;
   --txt-desc: #94a3b8;
-  --txt-muted: #64748b;
+  --txt-muted: #475569;
 }
 
 /* Light Mode Overrides */
 [data-theme="light"] {
-  --bg-page: #ffffff;
-  --bg-surface: #f8fafc;
-  --border-color: rgba(99, 102, 241, 0.12);
-  --border-hover-color: rgba(99, 102, 241, 0.35);
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f1f5f9;
+  --border-color: rgba(99, 102, 241, 0.08);
+  --border-hover-color: rgba(99, 102, 241, 0.18);
   
   --txt-title: #0f172a;
   --txt-desc: #334155;
@@ -49,7 +52,7 @@ html {
   scroll-behavior: smooth;
   background-color: var(--bg-page);
   color: var(--txt-desc);
-  transition: background-color 0.4s ease, color 0.4s ease;
+  transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Custom Scrollbar */
@@ -68,29 +71,30 @@ html {
 
 /* Glassmorphism custom classes */
 .glass-panel {
-  background: rgba(9, 9, 21, 0.4);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: rgba(4, 4, 10, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.03);
 }
 
 [data-theme="light"] .glass-panel {
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(99, 102, 241, 0.12);
-  backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(99, 102, 241, 0.08);
+  backdrop-filter: blur(20px);
 }
 
 /* Floating blur blobs background */
 .glow-blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(120px);
+  filter: blur(140px);
   z-index: 0;
   pointer-events: none;
-  opacity: 0.12;
+  opacity: 0.15;
 }
 
 [data-theme="light"] .glow-blob {
-  opacity: 0.06;
+  opacity: 0.07;
+  filter: blur(100px);
 }
 
 @keyframes float {
@@ -98,12 +102,12 @@ html {
     transform: translateY(0) scale(1);
   }
   50% {
-    transform: translateY(-25px) scale(1.05);
+    transform: translateY(-30px) scale(1.05);
   }
 }
 
 .animate-float {
-  animation: float 8s ease-in-out infinite;
+  animation: float 10s ease-in-out infinite;
 }
 
 /* Typewriter block cursor blinking */
@@ -115,4 +119,18 @@ html {
 @keyframes blink {
   from, to { color: transparent }
   50% { color: var(--color-neon-purple) }
+}
+
+/* Premium gradient grids and glows */
+.grid-bg {
+  background-image: 
+    linear-gradient(to right, rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+[data-theme="light"] .grid-bg {
+  background-image: 
+    linear-gradient(to right, rgba(99, 102, 241, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.04) 1px, transparent 1px);
 }
