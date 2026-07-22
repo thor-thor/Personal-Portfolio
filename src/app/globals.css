@@ -134,3 +134,127 @@ html {
     linear-gradient(to right, rgba(99, 102, 241, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(99, 102, 241, 0.04) 1px, transparent 1px);
 }
+
+/* ==========================================
+   Premium Custom Cursor Styling
+   ========================================== */
+
+/* Hide default cursor on interactive items when custom cursor is active */
+html.custom-cursor-enabled,
+html.custom-cursor-enabled body,
+html.custom-cursor-enabled a,
+html.custom-cursor-enabled button,
+html.custom-cursor-enabled [role="button"],
+html.custom-cursor-enabled [data-cursor],
+html.custom-cursor-enabled [data-cursor-text] {
+  cursor: none !important;
+}
+
+/* Retain standard typing text cursor in forms for accessible typing UX */
+html.custom-cursor-enabled input,
+html.custom-cursor-enabled textarea,
+html.custom-cursor-enabled select,
+html.custom-cursor-enabled iframe {
+  cursor: auto !important;
+}
+
+/* Custom Cursor: Inner Dot */
+.custom-cursor-dot {
+  background-color: var(--color-neon-purple);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.45);
+  will-change: transform;
+}
+
+[data-theme="light"] .custom-cursor-dot {
+  background-color: var(--color-neon-indigo);
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.35);
+}
+
+/* Custom Cursor: Outer Ring */
+.custom-cursor-ring {
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  background-color: rgba(139, 92, 246, 0.03);
+  backdrop-filter: blur(1.5px);
+  box-shadow: 0 0 16px rgba(139, 92, 246, 0.04);
+  will-change: transform, width, height, border-color, background-color;
+  transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+              background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="light"] .custom-cursor-ring {
+  border-color: rgba(99, 102, 241, 0.32);
+  background-color: rgba(99, 102, 241, 0.03);
+  box-shadow: 0 0 16px rgba(99, 102, 241, 0.03);
+}
+
+/* State Class Customizations */
+
+/* Hover State */
+.custom-cursor-ring.cursor-state-hover {
+  border-color: var(--color-neon-cyan);
+  background-color: rgba(34, 211, 238, 0.04);
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.18);
+}
+
+[data-theme="light"] .custom-cursor-ring.cursor-state-hover {
+  border-color: var(--color-neon-indigo);
+  background-color: rgba(99, 102, 241, 0.05);
+  box-shadow: 0 0 24px rgba(99, 102, 241, 0.15);
+}
+
+/* Click State */
+.custom-cursor-ring.cursor-state-click {
+  border-color: var(--color-neon-purple);
+  background-color: rgba(139, 92, 246, 0.1);
+  box-shadow: 0 0 14px rgba(139, 92, 246, 0.25);
+}
+
+[data-theme="light"] .custom-cursor-ring.cursor-state-click {
+  border-color: var(--color-neon-indigo);
+  background-color: rgba(99, 102, 241, 0.1);
+  box-shadow: 0 0 14px rgba(99, 102, 241, 0.22);
+}
+
+/* Project Badge State (View Project Card) */
+.custom-cursor-ring.cursor-state-project {
+  border-color: rgba(255, 255, 255, 0.15);
+  background-color: rgba(4, 4, 10, 0.65);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4), 0 0 24px rgba(139, 92, 246, 0.12);
+}
+
+[data-theme="light"] .custom-cursor-ring.cursor-state-project {
+  border-color: rgba(99, 102, 241, 0.18);
+  background-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 16px 48px rgba(99, 102, 241, 0.1), 0 0 24px rgba(99, 102, 241, 0.06);
+}
+
+/* Drag State */
+.custom-cursor-ring.cursor-state-drag {
+  border-style: dashed;
+  border-color: var(--color-neon-purple);
+  background-color: rgba(139, 92, 246, 0.04);
+}
+
+[data-theme="light"] .custom-cursor-ring.cursor-state-drag {
+  border-color: var(--color-neon-indigo);
+  background-color: rgba(99, 102, 241, 0.04);
+}
+
+/* Loading State */
+.custom-cursor-ring.cursor-state-loading {
+  border-style: dashed;
+  border-color: var(--color-neon-cyan);
+  background-color: transparent;
+}
+
+[data-theme="light"] .custom-cursor-ring.cursor-state-loading {
+  border-color: var(--color-neon-indigo);
+}
+
+/* Disabled State */
+.custom-cursor-ring.cursor-state-disabled {
+  border-color: rgba(239, 68, 68, 0.45);
+  background-color: rgba(239, 68, 68, 0.02);
+}

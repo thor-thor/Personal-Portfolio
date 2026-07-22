@@ -28,6 +28,7 @@ import SkillShowcase from "@/components/SkillShowcase";
 import ProjectCard from "@/components/ProjectCard";
 import DSADashboard from "@/components/DSADashboard";
 import Experience from "@/components/Experience";
+import Magnetic from "@/components/Magnetic";
 
 const NAV_LINKS = [
   { href: "#about", label: "About" },
@@ -87,7 +88,6 @@ export default function Home() {
   const [typedText, setTypedText] = useState("");
   const [wordIndex, setWordIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [mounted, setMounted] = useState(false);
   const [copiedText, setCopiedText] = useState<string | null>(null);
 
@@ -107,16 +107,7 @@ export default function Home() {
     }
   }, []);
 
-  // Cursor position tracking
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePos({ x: e.clientX, y: e.clientY });
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-    };
-  }, []);
+  // Cursor position tracking delegated to CustomCursor for performance
 
   useEffect(() => {
     const handleType = () => {
@@ -191,11 +182,7 @@ export default function Home() {
       <div className="glow-blob w-[650px] h-[650px] bg-purple-500/10 top-[-5%] left-[-5%] animate-float" />
       <div className="glow-blob w-[600px] h-[600px] bg-cyan-500/10 bottom-[20%] right-[-5%] animate-float" style={{ animationDelay: "-4s" }} />
 
-      {/* Interactive Cursor glow */}
-      <div 
-        className="fixed pointer-events-none z-[99] w-80 h-80 rounded-full bg-purple-500/5 mix-blend-screen blur-[100px] -translate-x-1/2 -translate-y-1/2 transition-transform duration-100 ease-out hidden md:block"
-        style={{ left: `${mousePos.x}px`, top: `${mousePos.y}px` }}
-      />
+      {/* Interactive Cursor glow delegated to CustomCursor to avoid page re-renders */}
 
       {/* Sticky Blurred Navbar */}
       <header className="fixed top-0 left-0 right-0 z-50 glass-panel border-b border-void-border">
@@ -224,20 +211,24 @@ export default function Home() {
 
           {/* Actions */}
           <div className="flex items-center gap-3.5">
-            <button 
-              onClick={toggleTheme}
-              className="p-3 rounded-xl bg-void-card border border-void-border text-txt-desc hover:text-txt-title transition-all cursor-pointer shadow-sm hover:bg-void-card-hover"
-              aria-label="Toggle theme"
-            >
-              {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
-            </button>
-            <a 
-              href="/Rajesh_Jindam_Resume(20-07-2026).pdf"
-              download="Rajesh_Jindam_Resume.pdf"
-              className="text-sm sm:text-base font-bold uppercase tracking-wider bg-gradient-to-r from-purple-500 via-indigo-500 to-cyan-500 hover:opacity-95 text-white px-5 py-3 rounded-xl shadow-lg shadow-purple-500/10 transition-all hover:-translate-y-0.5"
-            >
-              Resume 📄
-            </a>
+            <Magnetic strength={0.4} range={45}>
+              <button 
+                onClick={toggleTheme}
+                className="p-3 rounded-xl bg-void-card border border-void-border text-txt-desc hover:text-txt-title transition-all cursor-pointer shadow-sm hover:bg-void-card-hover"
+                aria-label="Toggle theme"
+              >
+                {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
+              </button>
+            </Magnetic>
+            <Magnetic strength={0.3} range={50}>
+              <a 
+                href="/Rajesh_Jindam_Resume(20-07-2026).pdf"
+                download="Rajesh_Jindam_Resume.pdf"
+                className="text-sm sm:text-base font-bold uppercase tracking-wider bg-gradient-to-r from-purple-500 via-indigo-500 to-cyan-500 hover:opacity-95 text-white px-5 py-3 rounded-xl shadow-lg shadow-purple-500/10 transition-all hover:-translate-y-0.5"
+              >
+                Resume 📄
+              </a>
+            </Magnetic>
           </div>
         </div>
       </header>
@@ -273,35 +264,47 @@ export default function Home() {
 
             {/* Social Links & Action buttons */}
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <a 
-                href="#projects"
-                className="flex items-center gap-2 px-6 py-4 bg-void-card border border-void-border text-txt-title hover:border-purple-500/40 rounded-xl text-sm sm:text-base font-bold uppercase tracking-wider transition-all shadow-sm hover:bg-void-card-hover"
-              >
-                <span>Operational Blueprint Showroom</span>
-                <ArrowRight size={14} className="text-purple-400" />
-              </a>
-              <a 
-                href="#contact"
-                className="px-6 py-4 rounded-xl text-sm sm:text-base font-bold uppercase tracking-wider text-purple-300 border border-purple-500/25 bg-purple-950/10 hover:bg-purple-950/20 transition-all font-mono"
-              >
-                Establish Connection
-              </a>
+              <Magnetic strength={0.3} range={60}>
+                <a 
+                  href="#projects"
+                  className="flex items-center gap-2 px-6 py-4 bg-void-card border border-void-border text-txt-title hover:border-purple-500/40 rounded-xl text-sm sm:text-base font-bold uppercase tracking-wider transition-all shadow-sm hover:bg-void-card-hover"
+                >
+                  <span>Operational Blueprint Showroom</span>
+                  <ArrowRight size={14} className="text-purple-400" />
+                </a>
+              </Magnetic>
+              <Magnetic strength={0.3} range={60}>
+                <a 
+                  href="#contact"
+                  className="px-6 py-4 rounded-xl text-sm sm:text-base font-bold uppercase tracking-wider text-purple-300 border border-purple-500/25 bg-purple-950/10 hover:bg-purple-950/20 transition-all font-mono"
+                >
+                  Establish Connection
+                </a>
+              </Magnetic>
             </div>
 
             {/* Coding profile icons */}
             <div className="flex items-center gap-6 text-txt-desc text-sm pt-6 border-t border-void-border max-w-md font-mono">
-              <a href="https://github.com/thor-thor" target="_blank" rel="noreferrer" className="hover:text-txt-title transition-colors" aria-label="GitHub profile link">
-                <GithubIcon size={20} />
-              </a>
-              <a href="https://www.linkedin.com/in/rajesh-jindam-4570a2264" target="_blank" rel="noreferrer" className="hover:text-txt-title transition-colors" aria-label="LinkedIn profile link">
-                <LinkedinIcon size={20} />
-              </a>
-              <a href="mailto:rajeshjindam1803@gmail.com" className="hover:text-txt-title transition-colors" aria-label="Send direct email">
-                <Mail size={20} />
-              </a>
-              <a href="https://leetcode.com" target="_blank" rel="noreferrer" className="hover:text-txt-title transition-colors font-bold text-xs flex items-center gap-1">
-                LeetCode ↗
-              </a>
+              <Magnetic strength={0.5} range={35}>
+                <a href="https://github.com/thor-thor" target="_blank" rel="noreferrer" className="hover:text-txt-title transition-colors" aria-label="GitHub profile link">
+                  <GithubIcon size={20} />
+                </a>
+              </Magnetic>
+              <Magnetic strength={0.5} range={35}>
+                <a href="https://www.linkedin.com/in/rajesh-jindam-4570a2264" target="_blank" rel="noreferrer" className="hover:text-txt-title transition-colors" aria-label="LinkedIn profile link">
+                  <LinkedinIcon size={20} />
+                </a>
+              </Magnetic>
+              <Magnetic strength={0.5} range={35}>
+                <a href="mailto:rajeshjindam1803@gmail.com" className="hover:text-txt-title transition-colors" aria-label="Send direct email">
+                  <Mail size={20} />
+                </a>
+              </Magnetic>
+              <Magnetic strength={0.4} range={40}>
+                <a href="https://leetcode.com" target="_blank" rel="noreferrer" className="hover:text-txt-title transition-colors font-bold text-xs flex items-center gap-1">
+                  LeetCode ↗
+                </a>
+              </Magnetic>
             </div>
           </div>
 
@@ -367,7 +370,7 @@ export default function Home() {
               >
                 <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-zinc-950">
                   <Image 
-                    src="/raj3.jpg" 
+                    src="/raj3.png" 
                     alt="Rajesh Jindam Portrait" 
                     fill 
                     sizes="(max-width: 768px) 100vw, 30vw"
@@ -520,13 +523,15 @@ export default function Home() {
                     rajeshjindam1803@gmail.com
                   </a>
                 </div>
-                <button 
-                  onClick={() => handleCopy("rajeshjindam1803@gmail.com", "email")}
-                  className="p-2 border border-void-border rounded-lg bg-void text-txt-desc hover:text-txt-title transition-all cursor-pointer"
-                  aria-label="Copy email address"
-                >
-                  {copiedText === "email" ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
-                </button>
+                <Magnetic strength={0.4} range={35}>
+                  <button 
+                    onClick={() => handleCopy("rajeshjindam1803@gmail.com", "email")}
+                    className="p-2 border border-void-border rounded-lg bg-void text-txt-desc hover:text-txt-title transition-all cursor-pointer"
+                    aria-label="Copy email address"
+                  >
+                    {copiedText === "email" ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+                  </button>
+                </Magnetic>
               </div>
 
               <div className="flex items-center gap-4 bg-void-card/40 border border-void-border p-4 rounded-2xl relative overflow-hidden group">
@@ -539,13 +544,15 @@ export default function Home() {
                     +91 86884 61228
                   </a>
                 </div>
-                <button 
-                  onClick={() => handleCopy("+91 86884 61228", "phone")}
-                  className="p-2 border border-void-border rounded-lg bg-void text-txt-desc hover:text-txt-title transition-all cursor-pointer"
-                  aria-label="Copy phone number"
-                >
-                  {copiedText === "phone" ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
-                </button>
+                <Magnetic strength={0.4} range={35}>
+                  <button 
+                    onClick={() => handleCopy("+91 86884 61228", "phone")}
+                    className="p-2 border border-void-border rounded-lg bg-void text-txt-desc hover:text-txt-title transition-all cursor-pointer"
+                    aria-label="Copy phone number"
+                  >
+                    {copiedText === "phone" ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+                  </button>
+                </Magnetic>
               </div>
 
               <div className="flex items-center gap-4 bg-void-card/40 border border-void-border p-4 rounded-2xl relative overflow-hidden group">
@@ -608,20 +615,22 @@ export default function Home() {
                     />
                 </div>
 
-                <button 
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full bg-gradient-to-r from-purple-500 via-indigo-500 to-cyan-500 hover:opacity-95 text-white font-bold text-sm sm:text-base uppercase tracking-wider py-4 rounded-xl transition-all shadow-lg cursor-pointer flex items-center justify-center gap-2 font-mono"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <div className="h-4 w-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                      <span>Transmitting logs...</span>
-                    </>
-                  ) : (
-                    <span>Transmit Secure Message 🚀</span>
-                  )}
-                </button>
+                <Magnetic strength={0.15} range={80}>
+                  <button 
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full bg-gradient-to-r from-purple-500 via-indigo-500 to-cyan-500 hover:opacity-95 text-white font-bold text-sm sm:text-base uppercase tracking-wider py-4 rounded-xl transition-all shadow-lg cursor-pointer flex items-center justify-center gap-2 font-mono"
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <div className="h-4 w-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                        <span>Transmitting logs...</span>
+                      </>
+                    ) : (
+                      <span>Transmit Secure Message 🚀</span>
+                    )}
+                  </button>
+                </Magnetic>
               </form>
 
               {/* Status Alert Overlay */}

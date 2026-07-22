@@ -396,6 +396,7 @@ export default function ProjectCard() {
                 whileHover={{ y: -5 }}
                 transition={{ duration: 0.3 }}
                 className={`relative rounded-3xl overflow-hidden border border-void-border bg-void shadow-2xl group transition-all duration-300 ${bgGlowClass}`}
+                data-cursor-text="Explore"
               >
                 {/* Browser top chrome */}
                 <div className="bg-void-card/90 px-4 py-3 flex items-center gap-2 border-b border-void-border/80 relative z-10">

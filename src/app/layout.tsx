@@ -52,12 +52,20 @@ export const metadata: Metadata = {
   }
 };
 
+import { CursorProvider } from "@/hooks/useCursor";
+import CustomCursor from "@/components/CustomCursor";
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${plusJakarta.variable}`} data-theme="dark">
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <CursorProvider>
+          {children}
+          <CustomCursor />
+        </CursorProvider>
+      </body>
     </html>
   );
 }
