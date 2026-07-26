@@ -1,12 +1,12 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { 
-  Mail, 
-  MapPin, 
-  Phone, 
-  Sun, 
-  Moon, 
+import {
+  Mail,
+  MapPin,
+  Phone,
+  Sun,
+  Moon,
   ArrowRight,
   Flame,
   Award,
@@ -177,7 +177,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-void transition-colors duration-500 overflow-x-hidden relative font-sans grid-bg">
-      
+
       {/* Background Blur Blobs */}
       <div className="glow-blob w-[650px] h-[650px] bg-purple-500/10 top-[-5%] left-[-5%] animate-float" />
       <div className="glow-blob w-[600px] h-[600px] bg-cyan-500/10 bottom-[20%] right-[-5%] animate-float" style={{ animationDelay: "-4s" }} />
@@ -212,7 +212,7 @@ export default function Home() {
           {/* Actions */}
           <div className="flex items-center gap-3.5">
             <Magnetic strength={0.4} range={45}>
-              <button 
+              <button
                 onClick={toggleTheme}
                 className="p-3 rounded-xl bg-void-card border border-void-border text-txt-desc hover:text-txt-title transition-all cursor-pointer shadow-sm hover:bg-void-card-hover"
                 aria-label="Toggle theme"
@@ -221,7 +221,7 @@ export default function Home() {
               </button>
             </Magnetic>
             <Magnetic strength={0.3} range={50}>
-              <a 
+              <a
                 href="/Rajesh_Jindam_Resume(20-07-2026).pdf"
                 download="Rajesh_Jindam_Resume.pdf"
                 className="text-sm sm:text-base font-bold uppercase tracking-wider bg-gradient-to-r from-purple-500 via-indigo-500 to-cyan-500 hover:opacity-95 text-white px-5 py-3 rounded-xl shadow-lg shadow-purple-500/10 transition-all hover:-translate-y-0.5"
@@ -236,7 +236,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="pt-32 pb-20 px-6 sm:px-8 max-w-7xl mx-auto min-h-screen flex flex-col justify-center relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
+
           {/* Hero details */}
           <div className="lg:col-span-7 space-y-8 text-left">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-purple-500/10 border border-purple-500/25 rounded-full">
@@ -265,7 +265,7 @@ export default function Home() {
             {/* Social Links & Action buttons */}
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Magnetic strength={0.3} range={60}>
-                <a 
+                <a
                   href="#projects"
                   className="flex items-center gap-2 px-6 py-4 bg-void-card border border-void-border text-txt-title hover:border-purple-500/40 rounded-xl text-sm sm:text-base font-bold uppercase tracking-wider transition-all shadow-sm hover:bg-void-card-hover"
                 >
@@ -274,7 +274,7 @@ export default function Home() {
                 </a>
               </Magnetic>
               <Magnetic strength={0.3} range={60}>
-                <a 
+                <a
                   href="#contact"
                   className="px-6 py-4 rounded-xl text-sm sm:text-base font-bold uppercase tracking-wider text-purple-300 border border-purple-500/25 bg-purple-950/10 hover:bg-purple-950/20 transition-all font-mono"
                 >
@@ -363,18 +363,18 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center mb-16">
             {/* Profile Photo Card */}
             <div className="lg:col-span-4 flex justify-center">
-              <motion.div 
+              <motion.div
                 whileHover={{ y: -5 }}
                 transition={{ duration: 0.3 }}
                 className="relative rounded-3xl overflow-hidden border border-void-border bg-void shadow-2xl p-3.5 max-w-[280px] w-full group transition-all duration-300 hover:border-purple-500/30 shadow-purple-500/5 hover:shadow-purple-500/10"
               >
                 <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-zinc-950">
-                  <Image 
-                    src="/raj3.png" 
-                    alt="Rajesh Jindam Portrait" 
-                    fill 
+                  <Image
+                    src="/raj.png"
+                    alt="Rajesh Jindam Portrait"
+                    fill
                     sizes="(max-width: 768px) 100vw, 30vw"
-                    className="object-cover group-hover:scale-[1.02] transition-transform duration-505 select-none opacity-90 group-hover:opacity-100" 
+                    className="object-cover group-hover:scale-[1.02] transition-transform duration-505 select-none opacity-90 group-hover:opacity-100"
                     priority
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-void via-transparent to-transparent opacity-30 pointer-events-none" />
@@ -403,7 +403,7 @@ export default function Home() {
           {/* Row 2: Achievements Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 w-full border-t border-void-border pt-16">
             {ACHIEVEMENTS_CARDS.map((card, index) => (
-              <div 
+              <div
                 key={index}
                 className="bg-void-card/65 backdrop-blur-md border border-void-border hover:border-void-border-hover p-6 rounded-3xl space-y-4 shadow-xl transition-all duration-300 hover:-translate-y-1 relative group overflow-hidden"
               >
@@ -495,7 +495,7 @@ export default function Home() {
       {/* Contact Section (Stripe style grid) */}
       <section id="contact" className="py-28 px-6 sm:px-8 max-w-7xl mx-auto relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-          
+
           {/* Info Side */}
           <div className="lg:col-span-5 space-y-6 text-left">
             <div className="space-y-3">
@@ -506,7 +506,7 @@ export default function Home() {
                 Let&apos;s Build Systems
               </h3>
             </div>
-            
+
             <p className="text-txt-desc text-base sm:text-lg leading-relaxed max-w-md font-medium">
               Open to Software Engineering positions, internship timelines, research collaborations, or distributed system architectural audits. Let&apos;s talk telemetry.
             </p>
@@ -524,7 +524,7 @@ export default function Home() {
                   </a>
                 </div>
                 <Magnetic strength={0.4} range={35}>
-                  <button 
+                  <button
                     onClick={() => handleCopy("rajeshjindam1803@gmail.com", "email")}
                     className="p-2 border border-void-border rounded-lg bg-void text-txt-desc hover:text-txt-title transition-all cursor-pointer"
                     aria-label="Copy email address"
@@ -545,7 +545,7 @@ export default function Home() {
                   </a>
                 </div>
                 <Magnetic strength={0.4} range={35}>
-                  <button 
+                  <button
                     onClick={() => handleCopy("+91 86884 61228", "phone")}
                     className="p-2 border border-void-border rounded-lg bg-void text-txt-desc hover:text-txt-title transition-all cursor-pointer"
                     aria-label="Copy phone number"
@@ -572,14 +572,14 @@ export default function Home() {
             <div className="bg-void-card/50 backdrop-blur-md border border-void-border p-8 sm:p-10 rounded-3xl shadow-2xl text-left relative overflow-hidden">
               <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-purple-500/20 via-cyan-500/20 to-transparent" />
               <h4 className="text-lg sm:text-xl font-extrabold text-txt-title mb-6 font-display tracking-tight">Transmit Message ✉️</h4>
-              
+
               <form onSubmit={handleFormSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 font-mono">
                   <div className="space-y-1.5">
                     <label htmlFor="name" className="text-sm font-bold text-txt-muted uppercase tracking-widest">Full Name</label>
-                    <input 
+                    <input
                       id="name"
-                      type="text" 
+                      type="text"
                       required
                       value={formState.name}
                       onChange={(e) => setFormState(prev => ({ ...prev, name: e.target.value }))}
@@ -590,9 +590,9 @@ export default function Home() {
 
                   <div className="space-y-1.5">
                     <label htmlFor="email" className="text-sm font-bold text-txt-muted uppercase tracking-widest">Email Address</label>
-                    <input 
+                    <input
                       id="email"
-                      type="email" 
+                      type="email"
                       required
                       value={formState.email}
                       onChange={(e) => setFormState(prev => ({ ...prev, email: e.target.value }))}
@@ -604,19 +604,19 @@ export default function Home() {
 
                 <div className="space-y-1.5 font-mono">
                   <label htmlFor="message" className="text-sm font-bold text-txt-muted uppercase tracking-widest">Transmission Payload</label>
-                  <textarea 
-                      id="message"
-                      required
-                      rows={4}
-                      value={formState.message}
-                      onChange={(e) => setFormState(prev => ({ ...prev, message: e.target.value }))}
-                      placeholder="Describe engineering scope, team guidelines, or system opportunities..."
-                      className="w-full bg-void/50 border border-void-border rounded-xl px-4 py-3 text-base text-txt-title placeholder-txt-muted outline-none focus:border-purple-500/40 focus:ring-1 focus:ring-purple-500/10 transition-all resize-none font-sans"
-                    />
+                  <textarea
+                    id="message"
+                    required
+                    rows={4}
+                    value={formState.message}
+                    onChange={(e) => setFormState(prev => ({ ...prev, message: e.target.value }))}
+                    placeholder="Describe engineering scope, team guidelines, or system opportunities..."
+                    className="w-full bg-void/50 border border-void-border rounded-xl px-4 py-3 text-base text-txt-title placeholder-txt-muted outline-none focus:border-purple-500/40 focus:ring-1 focus:ring-purple-500/10 transition-all resize-none font-sans"
+                  />
                 </div>
 
                 <Magnetic strength={0.15} range={80}>
-                  <button 
+                  <button
                     type="submit"
                     disabled={isSubmitting}
                     className="w-full bg-gradient-to-r from-purple-500 via-indigo-500 to-cyan-500 hover:opacity-95 text-white font-bold text-sm sm:text-base uppercase tracking-wider py-4 rounded-xl transition-all shadow-lg cursor-pointer flex items-center justify-center gap-2 font-mono"
@@ -636,14 +636,14 @@ export default function Home() {
               {/* Status Alert Overlay */}
               <AnimatePresence>
                 {submitStatus !== "idle" && (
-                  <motion.div 
+                  <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 10 }}
                     className={`mt-4 p-4 rounded-xl border text-xs text-center font-mono ${submitStatus === "success" ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-400" : "bg-red-500/10 border-red-500/20 text-red-400"}`}
                   >
-                    {submitStatus === "success" 
-                      ? "✓ System connection established. Secure transmission verified." 
+                    {submitStatus === "success"
+                      ? "✓ System connection established. Secure transmission verified."
                       : "✕ Transmission failure. Please review routing logs or mail directly."}
                   </motion.div>
                 )}
